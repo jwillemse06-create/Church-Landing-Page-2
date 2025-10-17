@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kingdom Within Ministries Cape Town</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* === GLOBAL STYLES === */
+    :root {
+      --primary-blue: #173d7a;
+      --accent-gold: #d4af37;
+      --light-bg: #ffffff;
+      --text-dark: #222222;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Nunito", sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background-color: var(--light-bg);
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* === HEADER === */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      z-index: 100;
+      backdrop-filter: blur(6px);
+      padding: 1rem 0; /* slightly thicker header */
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between; /* logo left, nav right */
+      align-items: center;
+    }
+
+    .nav-left img {
+      height: 48px;
+      width: auto;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.8rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary-blue);
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+      background: url("tablemountain.jpg") center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2rem;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+/* === DONATE BUTTON === */
+.donate-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background-color: #FBF388;
+      color: #2b65a5;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.donate-btn:hover {
+      background-color: #f2e32a;
+      transform: scale(1.05);
+}
+
+    /* === SECTIONS === */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #2b65a5;
+    }
+
+    .vision-mission p {
+      max-width: 800px;
+      margin: 0.5rem auto 1.5rem;
+      color: #444;
+    }
+
+ .service-times {
+      background-color: #2b65a5;
+      color: white;
+      padding: 4rem 2rem;
+      border-radius: 20px;
+      margin-top: 4rem;
+      margin-bottom: 4rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+.service-times {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+.service-times h2 {
+     color: white;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-times ul {
+      list-style: none;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      color: #444;
+    }
+
+    .service-times li {
+      margin: 0.5rem 0;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background-color: #2b65a5;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .contact a:hover {
+      background-color: #0f2b58;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background-color: #2b65a5;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-top: 0.5rem;
+      color: #f4f4f4;
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* === RESPONSIVE HEADER === */
+    @media (max-width: 850px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 0.8rem 1.2rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.6rem;
+        margin-top: 0.6rem;
+      }
+
+      nav a {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-left img {
+        height: 40px;
+      }
+
+      nav ul {
+        gap: 0.5rem;
+      }
+
+      nav a {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+
+  <header>
+    <div class="nav-container">
+      <div class="nav-left">
+        <img src="logo.png" alt="Kingdom Within Ministries Logo">
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#donate">Donate</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to Kingdom Within Ministries</h1>
+<br></br>
+      <h3>"In all your getting get understanding..."</h3>
+      <h3>Luke 17:21</h3>
+    </div>
+  </section>
+
+  <!-- VISION & MISSION -->
+  <section id="vision" class="vision-mission fade">
+    <h2>Our Vision </h2>
+    <p>To reveal the Kingdom of God within every believer, empowering them to walk in purpose and power.</p>
+
+<h2>Our Mission</h2>
+    <p>We exist to serve our community through faith, love, and action — helping individuals discover their identity and destiny through the Lord and His Powerful Word.</p>
+  </section>
+
+  <!-- SERVICE TIMES -->
+  <section id="services" class="service-times fade">
+    <h2>Service Times</h2>
+    <ul>
+      <li><p style="color: white;"><strong>Sundays:</strong> 09:00 AM – Main Service </p></li>
+      <li><p style="color: white;"><strong>Sundays:</strong> 08:15-08:45 AM – Prayer Meeting </p></li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact fade">
+    <h2>Connect With Us</h2>
+    <p>We’d love to hear from you. Whether you need prayer, guidance, or want to get involved — we’re here for you.</p>
+    <a href="https://kingdomwithin.capetown/contact-us/">Get in Touch</a>
+  </section>
+
+  <!-- SUPPORT THE MINISTRY -->
+  <section id="donate">
+    <h2>Support the Ministry</h2>
+    <p>Your generous giving helps us continue to impact lives and spread
+ the message of the Kingdom. Every contribution makes a difference.</p>
+<br></br>
+    <p><a href="https://kingdomwithin.capetown/donate/" class="donate-btn">Donate</a></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>Kingdom Within Ministries Cape Town</h3>
+    <p>© 2025 Kingdom Within Ministries. All rights reserved.</p>
+  </footer>
+
+  <!-- FADE-IN SCROLL SCRIPT -->
+  <script>
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
